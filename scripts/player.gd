@@ -12,11 +12,11 @@ const RUN := 84.0
 const WATER_RUN := 56.0
 const ACCEL := 820.0
 const BRAKE := 1100.0
-const JUMP_V := -255.0
+const JUMP_V := -272.0
 const G_UP := 700.0
 const G_DOWN := 1050.0
-const COYOTE := 0.1
-const BUFFER := 0.13
+const COYOTE := 0.14
+const BUFFER := 0.16
 
 var lv                       # the Level
 var vx := 0.0
@@ -68,10 +68,13 @@ func tick(dt: float) -> void:
 	if mv != 0.0: face = int(mv)
 	var nx := clampf(position.x + vx * dt, 6.0, lv.world_w - 6.0)
 	nx = lv.gate_limit(position.x, nx)
-	# steps up to 17px are walked up; anything taller is a wall (unless it is jumped)
+	# steps up to 19px are walked up; anything taller is a wall (unless it is jumped)
 	var top: float = minf(lv.gy(nx - 4.0), lv.gy(nx + 4.0))
 	if top < position.y - 0.5:
-		if on_ground and position.y - top <= 17.0: position.y = top
+		var rise: float = position.y - top
+		if on_ground and rise <= 19.0: position.y = top
+		elif not on_ground and vy >= -60.0 and rise <= 7.0 and mv != 0.0:
+			position.y = top; vy = minf(vy, 0.0)   # clipped the corner of a ledge: pop up onto it
 		else:
 			nx = position.x; vx = 0.0
 			if on_ground and mv != 0.0 and (auto_x != null or Data.edition.get("autohop", false)): jump()

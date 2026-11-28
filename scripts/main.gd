@@ -9,6 +9,7 @@ var _t := 0.0
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("#10131c"))
+	Perf.apply()
 	show_title()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--bot="):

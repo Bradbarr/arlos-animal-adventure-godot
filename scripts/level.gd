@@ -512,6 +512,8 @@ func toggle_pause() -> void:
 	bv.pressed.connect(func(): Data.set_welsh(not Data.welsh_voice); bv.text = "Voice: %s" % ("Aled" if Data.welsh_voice else "Clear"); Data.speak("Hello! Let's find the baby animals.", true)); v.add_child(bv)
 	var b3 := UI.button("Sound: %s" % ("OFF" if Sfx.muted else "ON"), 170, 22)
 	b3.pressed.connect(func(): Sfx.muted = not Sfx.muted; b3.text = "Sound: %s" % ("OFF" if Sfx.muted else "ON")); v.add_child(b3)
+	var bg := UI.button("Graphics: %s" % ("Smooth" if Perf.light() else "Crisp"), 170, 22)
+	bg.pressed.connect(func(): Perf.toggle(); Data.write_save(); bg.text = "Graphics: %s" % ("Smooth" if Perf.light() else "Crisp")); v.add_child(bg)
 	var b4 := UI.button("Back to the main menu", 170, 22); b4.pressed.connect(func(): save_progress(); finished.emit("menu")); v.add_child(b4)
 	b1.grab_focus()
 

@@ -75,3 +75,6 @@ Tip: turn on Guided Access (iPad) or Screen Pinning (Android) so little hands st
 
 ## Rebuilding
 Godot 4.7.1, GL Compatibility. Web: `godot --headless --path . --export-release Web docs/index.html` (needs the Web export template).
+
+## Smoothness on weak tablets
+Mobile browsers (Fire, budget Android, iPad) automatically use **Smooth** graphics: the game renders at its small native size and is scaled up, which is much lighter on the GPU. Pause menu > Graphics switches between Smooth and Crisp. Frame rate is capped at 60.
