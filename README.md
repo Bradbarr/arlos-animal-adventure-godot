@@ -65,8 +65,8 @@ Open it from the title screen (paw button). Calm island, no timers, no fail stat
 Not ported from the web version yet: shark, boat, visitors, jobs, raids, release day, sign painting/spelling/naming, blueprint/undo, gem shop, store.
 
 ## Play on tablets and phones
-The web build in `web/` runs in any modern browser (landscape, full screen, touch, Xbox/Bluetooth controllers) and installs like an app.
-1. Host the `web/` folder over HTTPS (GitHub Pages: Settings > Pages > branch `godot`, folder `/web`).
+The web build in `docs/` runs in any modern browser (landscape, full screen, touch, Xbox/Bluetooth controllers) and installs like an app.
+1. Host the `docs/` folder over HTTPS (GitHub Pages: Settings > Pages > branch `main`, folder `/docs`).
 2. Open the link on the device, let it load once (about 15 MB), then install:
    - **Android / Fire tablet (Chrome or Silk):** menu > Install app / Add to Home screen.
    - **iPhone / iPad (Safari):** Share > Add to Home Screen.
@@ -74,4 +74,4 @@ The web build in `web/` runs in any modern browser (landscape, full screen, touc
 Tip: turn on Guided Access (iPad) or Screen Pinning (Android) so little hands stay in the game.
 
 ## Rebuilding
-Godot 4.7.1, GL Compatibility. Web: `godot --headless --path . --export-release Web web/index.html` (needs the Web export template).
+Godot 4.7.1, GL Compatibility. Web: `godot --headless --path . --export-release Web docs/index.html` (needs the Web export template).
